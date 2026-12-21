@@ -1800,7 +1800,7 @@ function renderCatalogue(movies) {
   // createdTime is supplied by Google Apps Script in milliseconds.
   const recentlyAdded = [...movies]
     .sort((a, b) => Number(b.createdTime || 0) - Number(a.createdTime || 0))
-    .slice(0, 34);
+    .slice(0, 18);
 
   if (activeCategory === "Home" && !query) {
     const recentlyAddedRow = createMovieRow(recentlyAdded, "Recently Added");
@@ -1851,7 +1851,9 @@ function renderCatalogue(movies) {
       });
       section.appendChild(grid);
     } else {
-      const allRow = createMovieRow(categoryMovies, "");
+      // Keep the Home screen light; the category tabs still show the full library.
+      const homePreview = categoryMovies.slice(0, 18);
+      const allRow = createMovieRow(homePreview, "");
       if (allRow) section.appendChild(allRow);
     }
 
@@ -1879,12 +1881,12 @@ function createMovieCard(movie, categoryMovies = [movie], index = 0) {
   if (posterUrl) {
     const img = document.createElement("img");
 
-    img.src = optimizeDriveImageUrl(posterUrl, 450);
+    img.src = optimizeDriveImageUrl(posterUrl, 360);
     img.alt = movie.title || "Movie poster";
 
-    img.loading = index < 5 ? "eager" : "lazy";
+    img.loading = index < 2 ? "eager" : "lazy";
     img.decoding = "async";
-    img.fetchPriority = index < 5 ? "high" : "low";
+    img.fetchPriority = index < 2 ? "high" : "low";
 
     img.onerror = () => img.remove();
 
@@ -2190,7 +2192,7 @@ function showHeroSlide(index) {
   void heroTitle.offsetWidth;
   heroTitle.classList.add("title-enter");
 
-  const imageUrl = optimizeDriveImageUrl(image.url, 1100);
+  const imageUrl = optimizeDriveImageUrl(image.url, 850);
 
   // Load the image only once through the visible image element
   heroPoster.style.opacity = "0";
@@ -2214,15 +2216,8 @@ function showHeroSlide(index) {
 
   heroPoster.src = imageUrl;
 
-  // Warm the browser cache for the next slide without delaying the current one.
-  if (heroImages.length > 1) {
-    const nextImage = heroImages[(heroIndex + 1) % heroImages.length];
-    if (nextImage && nextImage.url) {
-      const preload = new Image();
-      preload.decoding = "async";
-      preload.src = optimizeDriveImageUrl(nextImage.url, 1100);
-    }
-  }
+  // The next hero image is loaded only when its slide becomes visible.
+  // This avoids downloading large images in the background.
 
   // Handle already-cached images
   if (heroPoster.complete && heroPoster.naturalWidth > 0) {
@@ -2291,7 +2286,7 @@ function showSelection() {
   const movie = selectionMovies[selectionIndex];
   currentSelectedVideo = movie;
   const posterUrl = getSeasonPoster(movie);
-  const optimizedPoster = optimizeDriveImageUrl(posterUrl, 750);
+  const optimizedPoster = optimizeDriveImageUrl(posterUrl, 600);
 
   const poster = document.getElementById("selectionPoster");
   const hero = document.getElementById("premiumHero");
@@ -2488,7 +2483,7 @@ function renderRecommendations(currentMovie) {
     img.loading = "lazy";
     img.decoding = "async";
     img.fetchPriority = "low";
-    img.src = optimizeDriveImageUrl(getSeasonPoster(movie), 360);
+    img.src = optimizeDriveImageUrl(getSeasonPoster(movie), 300);
 
     img.onerror = () => {
       img.style.visibility = "hidden";
