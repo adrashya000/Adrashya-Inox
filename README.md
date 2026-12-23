@@ -1,5 +1,5 @@
 
-# 🎬 INOX-TUI Community
+# 🎬 Adrashya-Inox
 
 **A Personal Movie Repository**
 
