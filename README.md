@@ -3,13 +3,13 @@
 
 **A Personal Movie Repository**
 
-INOX-TUI Community is a personal movie library that provides a simple web interface to browse and access a collection of movies and other video content.
+Adrashya-Inox is a personal movie library that provides a simple web interface to browse and access a collection of movies and other video content.
 
 ## 🌐 Website
 
 Visit the website:
 
-https://adrashya000.github.io/INOX-TUI-Community/
+https://adrashya000.github.io/Adrashya-Inox
 
 ## ✨ Features
 
@@ -62,11 +62,11 @@ Example:
 This project is hosted using **GitHub Pages**.
 
 Repository:  
-https://github.com/adrashya000/INOX-TUI-Community
+https://github.com/adrashya000/Adrashya-Inox
 
 Website:  
-https://adrashya000.github.io/INOX-TUI-Community/
+https://adrashya000.github.io/Adrashya-Inox
 
 ---
 
-© 2026 INOX-TUI Community
+© 2026 Adrashya-Inox
